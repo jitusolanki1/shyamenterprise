@@ -15,10 +15,10 @@ const Contact = () => {
 
       <div className="container mx-auto px-6 relative z-10" ref={ref}>
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
-          
+
           {/* Left Column: Info */}
           <div className="w-full lg:w-5/12">
-            <motion.span 
+            <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.8 }}
@@ -26,7 +26,7 @@ const Contact = () => {
             >
               Get In Touch
             </motion.span>
-            <motion.h2 
+            <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -36,7 +36,7 @@ const Contact = () => {
               <span className="text-support-gray font-light">Next Project</span>
             </motion.h2>
 
-            <motion.p 
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.8, delay: 0.3 }}
@@ -45,7 +45,7 @@ const Contact = () => {
               Whether you are an architect, designer, or homeowner, our team is ready to assist you in finding the perfect hardware solutions for your space.
             </motion.p>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -58,8 +58,7 @@ const Contact = () => {
                 <div>
                   <h4 className="text-support-white font-medium mb-1">Showroom Location</h4>
                   <p className="text-support-gray text-sm leading-relaxed">
-                    123 Industrial Area, Phase 1,<br />
-                    City, State, 123456
+                    Odhav, Ahmedabad - 382415
                   </p>
                 </div>
               </div>
@@ -71,7 +70,7 @@ const Contact = () => {
                 <div>
                   <h4 className="text-support-white font-medium mb-1">Phone</h4>
                   <p className="text-support-gray text-sm leading-relaxed">
-                    +91 98765 43210<br />
+                    +91 88490 34877<br />
                     +91 98765 43211
                   </p>
                 </div>
@@ -84,20 +83,20 @@ const Contact = () => {
                 <div>
                   <h4 className="text-support-white font-medium mb-1">Email</h4>
                   <p className="text-support-gray text-sm leading-relaxed">
-                    info@shyamenterprise.com<br />
+                    yadavjitendrasingh654@gmail.com<br />
                     sales@shyamenterprise.com
                   </p>
                 </div>
               </div>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.8, delay: 0.5 }}
               className="mt-12"
             >
-              <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] text-white rounded-full font-medium hover:bg-[#128C7E] transition-colors shadow-lg hover:shadow-xl hover:-translate-y-1 transform duration-300">
+              <a href="https://wa.me/918849034877" target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] text-white rounded-full font-medium hover:bg-[#128C7E] transition-colors shadow-lg hover:shadow-xl hover:-translate-y-1 transform duration-300">
                 <MessageCircle size={20} />
                 Chat on WhatsApp
               </a>
@@ -105,7 +104,7 @@ const Contact = () => {
           </div>
 
           {/* Right Column: Form */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
             transition={{ duration: 1, delay: 0.4 }}
@@ -127,7 +126,7 @@ const Contact = () => {
                     <label htmlFor="email" className="absolute left-0 top-3 text-support-gray text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-accent-gold peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-accent-gold">Email Address</label>
                   </div>
                 </div>
-                
+
                 <div className="relative">
                   <input type="tel" id="phone" className="w-full bg-transparent border-b border-white/20 py-3 text-support-white focus:outline-none focus:border-accent-gold transition-colors peer placeholder-transparent" placeholder="Phone" />
                   <label htmlFor="phone" className="absolute left-0 top-3 text-support-gray text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-accent-gold peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-accent-gold">Phone Number</label>

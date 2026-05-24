@@ -1,14 +1,15 @@
 import { MapPin, Phone, Mail, Camera, Globe, Briefcase } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
     <footer className="relative bg-primary-dark pt-20 pb-10 overflow-hidden border-t border-white/5">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-accent-gold/50 to-transparent"></div>
-      
+
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          
+
           {/* Brand */}
           <div className="space-y-6">
             <div className="inline-flex bg-white/90 p-2 rounded-xl backdrop-blur-md">
@@ -34,12 +35,18 @@ const Footer = () => {
           <div className="space-y-6">
             <h4 className="text-lg font-medium text-support-white">Quick Links</h4>
             <ul className="space-y-3">
-              {['Home', 'Products', 'Categories', 'About Us', 'Contact'].map((link) => (
-                <li key={link}>
-                  <a href={`#${link.toLowerCase().replace(' ', '-')}`} className="text-support-gray hover:text-accent-gold transition-colors text-sm flex items-center gap-2 group">
+              {[
+                { name: 'Home', path: '/' },
+                { name: 'Products', path: '/products' },
+                { name: 'Categories', path: '/categories' },
+                { name: 'About Us', path: '/about' },
+                { name: 'Contact', path: '/contact' }
+              ].map((link) => (
+                <li key={link.name}>
+                  <Link to={link.path} className="text-support-gray hover:text-accent-gold transition-colors text-sm flex items-center gap-2 group">
                     <span className="w-0 h-[1px] bg-accent-gold transition-all duration-300 group-hover:w-3"></span>
-                    {link}
-                  </a>
+                    {link.name}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -51,10 +58,10 @@ const Footer = () => {
             <ul className="space-y-3">
               {['Kitchen Hardware', 'Wardrobe Fittings', 'Cabinet Accessories', 'Premium Handles', 'Sliding Systems'].map((category) => (
                 <li key={category}>
-                  <a href="#products" className="text-support-gray hover:text-accent-gold transition-colors text-sm flex items-center gap-2 group">
+                  <Link to="/products" className="text-support-gray hover:text-accent-gold transition-colors text-sm flex items-center gap-2 group">
                     <span className="w-0 h-[1px] bg-accent-gold transition-all duration-300 group-hover:w-3"></span>
                     {category}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -66,15 +73,15 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-support-gray text-sm">
                 <MapPin size={18} className="text-accent-gold shrink-0 mt-0.5" />
-                <span>123 Industrial Area, Phase 1, City, State, 123456</span>
+                <span>Odhav, Ahmedabad - 382415</span>
               </li>
               <li className="flex items-center gap-3 text-support-gray text-sm">
                 <Phone size={18} className="text-accent-gold shrink-0" />
-                <span>+91 98765 43210</span>
+                <span>+91 88490 34877</span>
               </li>
               <li className="flex items-center gap-3 text-support-gray text-sm">
                 <Mail size={18} className="text-accent-gold shrink-0" />
-                <span>info@shyamenterprise.com</span>
+                <span>yadavjitendrasingh654@gmail.com</span>
               </li>
             </ul>
           </div>
@@ -84,8 +91,8 @@ const Footer = () => {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-support-gray">
           <p>&copy; {new Date().getFullYear()} Shyam Enterprise. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-support-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-support-white transition-colors">Terms of Service</a>
+            <Link to="/privacy-policy" className="hover:text-support-white transition-colors">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="hover:text-support-white transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

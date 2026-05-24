@@ -5,7 +5,7 @@ const Hero = () => {
   return (
     <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
       {/* Background Image/Video representation with overlay */}
-      <div 
+      <div
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-40 mix-blend-luminosity"
         style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1556910103-1c02745a872f?q=80&w=2070&auto=format&fit=crop")' }}
       >
@@ -25,7 +25,7 @@ const Hero = () => {
           Welcome to Shyam Enterprise
         </motion.div>
 
-        <motion.h1 
+        <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
@@ -46,7 +46,7 @@ const Hero = () => {
           Modern hardware solutions crafted for elegant spaces. Discover our exclusive collection of luxury architectural fittings.
         </motion.p>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1 }}
@@ -58,15 +58,15 @@ const Hero = () => {
             </span>
             <div className="absolute inset-0 bg-accent-gold scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></div>
           </a>
-          
-          <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="group flex items-center gap-3 px-8 py-4 glass border border-white/10 rounded-full hover:border-accent-gold/50 transition-all hover:scale-105">
+
+          <a href="https://wa.me/918849034877" target="_blank" rel="noreferrer" className="group flex items-center gap-3 px-8 py-4 glass border border-white/10 rounded-full hover:border-accent-gold/50 transition-all hover:scale-105">
             <MessageCircle size={20} className="text-accent-gold" />
             <span className="font-medium">WhatsApp Inquiry</span>
           </a>
         </motion.div>
       </div>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
