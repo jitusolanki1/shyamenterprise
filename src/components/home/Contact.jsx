@@ -1,12 +1,45 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { MessageCircle, MapPin, Phone, Mail, Send } from 'lucide-react';
+import { MessageCircle, MapPin, Phone, Mail, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 
 const Contact = () => {
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
   });
+
+  const [status, setStatus] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus('submitting');
+    
+    const form = e.target;
+    const data = new FormData(form);
+    
+    try {
+      const response = await fetch("https://formspree.io/f/mjgzegng", {
+        method: "POST",
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+      
+      if (response.ok) {
+        setStatus('success');
+        form.reset();
+        setTimeout(() => setStatus(''), 5000);
+      } else {
+        setStatus('error');
+        setTimeout(() => setStatus(''), 5000);
+      }
+    } catch (error) {
+      setStatus('error');
+      setTimeout(() => setStatus(''), 5000);
+    }
+  };
 
   return (
     <section id="contact" className="py-32 relative bg-primary-dark overflow-hidden">
@@ -70,8 +103,7 @@ const Contact = () => {
                 <div>
                   <h4 className="text-support-white font-medium mb-1">Phone</h4>
                   <p className="text-support-gray text-sm leading-relaxed">
-                    +91 88490 34877<br />
-                    +91 98765 43211
+                    +91 88490 34877
                   </p>
                 </div>
               </div>
@@ -83,8 +115,7 @@ const Contact = () => {
                 <div>
                   <h4 className="text-support-white font-medium mb-1">Email</h4>
                   <p className="text-support-gray text-sm leading-relaxed">
-                    yadavjitendrasingh654@gmail.com<br />
-                    sales@shyamenterprise.com
+                    yadavjitendrasingh654@gmail.com
                   </p>
                 </div>
               </div>
@@ -110,7 +141,7 @@ const Contact = () => {
             transition={{ duration: 1, delay: 0.4 }}
             className="w-full lg:w-7/12"
           >
-            <form className="glass p-10 md:p-14 rounded-3xl border border-white/10 relative overflow-hidden">
+            <form onSubmit={handleSubmit} className="glass p-10 md:p-14 rounded-3xl border border-white/10 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-accent-gold/10 rounded-full blur-[50px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
 
               <h3 className="text-2xl font-semibold text-support-white mb-8">Send an Inquiry</h3>
@@ -118,31 +149,60 @@ const Contact = () => {
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="relative">
-                    <input type="text" id="name" className="w-full bg-transparent border-b border-white/20 py-3 text-support-white focus:outline-none focus:border-accent-gold transition-colors peer placeholder-transparent" placeholder="Name" />
+                    <input type="text" id="name" name="name" required className="w-full bg-transparent border-b border-white/20 py-3 text-support-white focus:outline-none focus:border-accent-gold transition-colors peer placeholder-transparent" placeholder="Name" />
                     <label htmlFor="name" className="absolute left-0 top-3 text-support-gray text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-accent-gold peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-accent-gold">Your Name</label>
                   </div>
                   <div className="relative">
-                    <input type="email" id="email" className="w-full bg-transparent border-b border-white/20 py-3 text-support-white focus:outline-none focus:border-accent-gold transition-colors peer placeholder-transparent" placeholder="Email" />
+                    <input type="email" id="email" name="email" required className="w-full bg-transparent border-b border-white/20 py-3 text-support-white focus:outline-none focus:border-accent-gold transition-colors peer placeholder-transparent" placeholder="Email" />
                     <label htmlFor="email" className="absolute left-0 top-3 text-support-gray text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-accent-gold peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-accent-gold">Email Address</label>
                   </div>
                 </div>
 
                 <div className="relative">
-                  <input type="tel" id="phone" className="w-full bg-transparent border-b border-white/20 py-3 text-support-white focus:outline-none focus:border-accent-gold transition-colors peer placeholder-transparent" placeholder="Phone" />
+                  <input type="tel" id="phone" name="phone" className="w-full bg-transparent border-b border-white/20 py-3 text-support-white focus:outline-none focus:border-accent-gold transition-colors peer placeholder-transparent" placeholder="Phone" />
                   <label htmlFor="phone" className="absolute left-0 top-3 text-support-gray text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-accent-gold peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-accent-gold">Phone Number</label>
                 </div>
 
                 <div className="relative">
-                  <textarea id="message" rows="4" className="w-full bg-transparent border-b border-white/20 py-3 text-support-white focus:outline-none focus:border-accent-gold transition-colors peer placeholder-transparent resize-none" placeholder="Message"></textarea>
+                  <textarea id="message" name="message" rows="4" required className="w-full bg-transparent border-b border-white/20 py-3 text-support-white focus:outline-none focus:border-accent-gold transition-colors peer placeholder-transparent resize-none" placeholder="Message"></textarea>
                   <label htmlFor="message" className="absolute left-0 top-3 text-support-gray text-sm transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-accent-gold peer-[:not(:placeholder-shown)]:-top-4 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-accent-gold">Project Details / Message</label>
                 </div>
 
-                <button type="button" className="group relative w-full flex items-center justify-center gap-2 py-4 bg-accent-gold text-primary-dark font-medium rounded-xl overflow-hidden transition-all hover:scale-[1.02]">
+                <button 
+                  type="submit" 
+                  disabled={status === 'submitting'}
+                  className="group relative w-full flex items-center justify-center gap-2 py-4 bg-accent-gold text-primary-dark font-medium rounded-xl overflow-hidden transition-all hover:scale-[1.02] disabled:opacity-70 disabled:hover:scale-100 disabled:cursor-not-allowed"
+                >
                   <span className="relative z-10 flex items-center gap-2">
-                    Send Inquiry <Send size={18} />
+                    {status === 'submitting' ? 'Sending...' : 'Send Inquiry'} 
+                    {status !== 'submitting' && <Send size={18} />}
                   </span>
-                  <div className="absolute inset-0 bg-white/20 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></div>
+                  {status !== 'submitting' && (
+                    <div className="absolute inset-0 bg-white/20 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></div>
+                  )}
                 </button>
+
+                {status === 'success' && (
+                  <motion.div 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-2 text-green-400 text-sm bg-green-400/10 p-4 rounded-xl border border-green-400/20"
+                  >
+                    <CheckCircle2 size={18} />
+                    Thank you! Your inquiry has been sent successfully.
+                  </motion.div>
+                )}
+                
+                {status === 'error' && (
+                  <motion.div 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-2 text-red-400 text-sm bg-red-400/10 p-4 rounded-xl border border-red-400/20"
+                  >
+                    <AlertCircle size={18} />
+                    Oops! Something went wrong. Please try again.
+                  </motion.div>
+                )}
               </div>
             </form>
           </motion.div>
